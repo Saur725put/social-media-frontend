@@ -1,0 +1,49 @@
+<div class="container-fluid" style="text-align: center; margin-bottom: 40px;">
+    <p style="color: black; font-weight: 500; font-size: larger;">Welcome To <span
+            style="color: #275df5;font-weight: 500; font-size: larger;">Campus</span><span
+            style="color: red;font-weight: 500; font-size: larger;">tweet</span> </p>
+</div>
+<div class="container" id="container">
+        <div class="top-container">
+            @if(defaultVal === "signUp"){
+            <div class="form-container sign-up-container">
+                <form action="#">
+                    <h3>Create Account</h3>
+                    <input type="text" [(ngModel)]="userSignUp.name" name="names" placeholder="Name" />
+                    <input type="text" [(ngModel)]="userSignUp.headline" name="username" placeholder="Headline" />
+                    <input type="text" [(ngModel)]="userSignUp.address" name="age" placeholder="Address" />
+                    <input type="email" [(ngModel)]="userSignUp.email" name="email" placeholder="Email" />
+                    <input type="password" [(ngModel)]="userSignUp.password" name="password" placeholder="Password" />
+                    <button class="mt-2" (click)="SignUp()">Sign Up</button>
+                </form>
+            </div>
+            }
+            @else {
+               <div class="form-container sign-in-container">
+                <form action="#">
+                    <h3>Sign in</h3>
+                    <input type="email" [(ngModel)]="userLogin.email" name="emailh" placeholder="Email" />
+                    <input type="password" [(ngModel)]="userLogin.password" name="password" placeholder="Password" />
+                    <a>Forgot your password?</a>
+                    <button (click)="login()">Sign In</button>
+                </form>
+               </div>
+            }
+        </div>
+        <div class="bottom-container">
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h1>Welcome Back!</h1>
+                        <p>To keep connected with us please login with your personal info</p>
+                        @if(defaultVal === "login"){
+                           <button class="ghost" id="signIn" (click)="getAuth('signUp')">Sign Up</button>
+                        }
+                        @else {
+                           <button class="ghost" id="signIn" (click)="getAuth('login')">Sign In</button> 
+                        }  
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>

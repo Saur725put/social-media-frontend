@@ -1,0 +1,128 @@
+<div class="container-fluid" style="background-color: rgb(244, 240, 232); height: auto;">
+    <div class="container"
+        style="display: flex; position: sticky; height: auto; top: 50px; background-color: rgb(244, 240, 232); padding-left: 50px;">
+        <div class="left"
+            style="width: 37%; height: 300px; background-color: white; position: sticky; top: 120px; border-radius: 5px; overflow:hidden;">
+            <div class="imagePart">
+                <img src="https://media.licdn.com/dms/image/v2/D5616AQF-dnPHOSC0gg/profile-displaybackgroundimage-shrink_200_800/profile-displaybackgroundimage-shrink_200_800/0/1714277212521?e=2147483647&v=beta&t=1kdVr6byi6yeR0QkfqKlfW7DnZV-xV12EeZcADgitbc" alt=""
+                    style="width: 100%; height: 90px; background-size: cover;">
+                <img *ngIf="userVal.profilepic" [src]="'http://localhost:3000/images/upload/' + userVal.profilepic" alt=""
+                    style="border-radius: 999px; width: 80px; height: 80px; border: 4px solid white; position: relative; bottom: 30px; left: 10px">
+                <div class="userDetails" style="position: relative; bottom: 20px; padding: 0 10px;">
+                    <div style="line-height: 16px;">
+                        <h5>{{userVal.name}}</h5>
+                        <p style="font-size: small;">{{userVal.headline}}</p>
+                        <p style="color: gray; font-size: small;">{{userVal.address}}</p>
+                        <p (click)="goToHomePage()"
+                            style="border: 2px dotted blueviolet; padding: 6px 8px; cursor: pointer; text-align: center;">
+                            Go to Profile Page</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="allPostHere" style="margin-left: 40px; margin-top: 30px; width: 100%; margin-right: 37px;">
+            <div class="postArea" style="width: 100%; height: auto; background-color: white; border-radius: 5px;">
+                <div class="postTextArea" style="padding: 10px 10px;">
+                    <img *ngIf="userVal.profilepic" [src]="'http://localhost:3000/images/upload/' + userVal.profilepic" alt=""
+                        style="border-radius:  999px; width: 55px; height: 55px; margin-right: 20px;">
+                    <input type="text" placeholder="Start a Post" [(ngModel)]="newPost.content" name="contentt"
+                        style="width: 84%; padding: 5px 5px; border-radius: 17px; border: 1px solid gray; height: 40px; padding-left: 20px;">
+                </div>
+                <div class="uploadPart" style="display: flex; justify-content: space-between; padding: 5px 10px;">
+                    <div data-bs-toggle="modal"
+                            data-bs-target="#deleteConfirmationModal">
+                        <img src="https://static.vecteezy.com/system/resources/previews/006/086/014/original/picture-gallery-interface-icon-vector.jpg"
+                            alt="" width="35px">
+                        <span>Photo</span>
+                    </div>
+                    <div>
+                        <button
+                            class="btn btn-primary px-4 mb-2 mr-2" (click)="addPost()">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngFor="let userVal of getAllPost" style="margin-top: 37px; height: 437px; background-color: white;">
+                <div class="top" style="display: flex; padding: 12px 15px;">
+                    <div>
+                        <img src="https://pics.craiyon.com/2023-06-10/3b4807af25fe42d49451b63728c4a7f9.webp" alt=""
+                            style="border-radius:  999px; width: 47px; margin-right: 20px;">
+                    </div>
+                    <div style="line-height: 5px;">
+                        <h5>{{ userVal.user?.name }}</h5>
+                        <p>{{ userVal.user?.headline}}</p>
+                    </div>
+                </div>
+                <div class="middle" style="line-height: 19px;">
+                    <p style="padding: 0 10px;">{{ userVal.content }}</p>
+                    <img src="https://i.pinimg.com/originals/94/fb/1a/94fb1adeaca4b4b182b90b1876eef870.png" alt=""
+                    style="width: 100%; height: 260px; background-size: cover;">
+                </div>
+                <div class="bottom">
+                    <div>
+                        <img src="https://media.istockphoto.com/id/1136351242/vector/like-social-media-hand-line-icon-editable-stroke-pixel-perfect-for-mobile-and-web.jpg?s=612x612&w=0&k=20&c=OnKkq5JCHkLvZ1Ck_njtTQMCyLljXsXGNhGqVpwwVUA=" alt="" style="width: 45px;">
+                        <span style="margin-left: 8px; color: blue;">25 Like</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="postArea" style="width: 40%; height: 300px; background-color: white; padding: 0 10px; margin-top: 30px;">
+            <div class="newArea" style="width: auto; margin: 10px 10px;">
+                <h5>Today News</h5>
+                <p style="color: rgb(68, 68, 68); font-size: 15px; font-weight: 500;">Top Stories</p>
+                <div style="line-height: 6px;">
+                    <p style="color: black; font-size: 14px; font-weight: 500;">TV tops ad spends</p>
+                    <p style="color: gray; font-size: small;">1h ago . 220 Readers</p>
+                </div>
+                <div style="line-height: 6px;">
+                    <p style="color: black; font-size: 14px; font-weight: 500;">TV tops ad spends</p>
+                    <p style="color: gray; font-size: small;">1h ago . 220 Readers</p>
+                </div>
+                <div style="line-height: 6px;">
+                    <p style="color: black; font-size: 14px; font-weight: 500;">TV tops ad spends</p>
+                    <p style="color: gray; font-size: small;">1h ago . 220 Readers</p>
+                </div>
+                <div style="line-height: 6px;">
+                    <p style="color: black; font-size: 14px; font-weight: 500;">TV tops ad spends</p>
+                    <p style="color: gray; font-size: small;">1h ago . 220 Readers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel">Upload Image</h5><button type="button"
+                    class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form (ngSubmit)="onUpload()" style="margin-left: 8px;">
+                    <input type="file" name="img" (change)="onFileSelected($event)" />
+                    <button class="btn btn-primary" type="submit">Upload Image</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+<!-- <div *ngFor="let userVal of getAllPost" class="postCard"
+                    style="background-color: rgb(192, 191, 191); width: 61%; padding: 5px 0 5px 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <a href="#" style="text-decoration: none;">&#64;{{ userVal.username }}</a>
+                    <p style="letter-spacing: 0em;">{{ userVal.content }}</p>
+                    <span><small>4 </small><a href="#" style="text-decoration: none;">Like</a></span>
+                    <span style="margin-left: 10px;">Edit</span>
+                </div> -->

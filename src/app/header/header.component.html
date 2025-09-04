@@ -1,0 +1,25 @@
+<div class="container-fluid" style="position: sticky; top: 0; z-index: 1000; background-color: white; box-shadow: 0px 1px #888888;">
+    <div class="container" style="position: sticky; top: 0; z-index: 1000; padding-left: 50px;">
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: white;">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <a class="navbar-brand" style="margin-right: 20px; margin-top: 3px;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/578/578642.png" width="60" height="60" alt="">
+                </a>
+                <li class="nav-item active">
+                    <a class="nav-link" routerLink="home" style="font-size: 25px; padding-top: 17px;">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="profile" style="font-size: 25px; padding-top: 17px;">Profile</a>
+                </li>
+            </ul>
+        </div>
+        <button class="btn btn-danger px-4" (click)="logout()">Logout</button>
+    </nav>
+</div>
+</div>
+<router-outlet></router-outlet>
